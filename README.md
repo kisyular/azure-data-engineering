@@ -336,7 +336,7 @@ az sql server create \
 ```
 
 > **Note:** We use `westus2` for SQL because Student subscriptions have region limitations.
-> The server name becomes: `sql-server-4-data-engineering.database.windows.net`
+> The server name becomes: `your-sql-server.database.windows.net`
 
 ```bash
 # Verify SQL Server creation
@@ -442,7 +442,7 @@ You can run SQL scripts against your Azure SQL Database using several methods:
    - Enter connection details:
 
      ```text
-     Server:   sql-server-4-data-engineering.database.windows.net
+     Server:   your-sql-server.database.windows.net
      Database: sqldb-4-data-engineering
      Auth:     SQL Login
      User:     (from your .env file)
@@ -510,7 +510,7 @@ Linked services are connection strings that allow Data Factory to connect to ext
 
 4. **Configure the connection**:
    - **Name**: `AzureSqlDb_LinkedService`
-   - **Server name**: `sql-server-4-data-engineering.database.windows.net`
+   - **Server name**: `your-sql-server.database.windows.net`
    - **Database name**: `sqldb-4-data-engineering`
    - **Authentication type**: SQL authentication
    - **User name**: (from your .env file)
@@ -526,7 +526,7 @@ cat > /tmp/sql-linked-service.json << 'EOF'
 {
     "type": "AzureSqlDatabase",
     "typeProperties": {
-        "connectionString": "Server=tcp:sql-server-4-data-engineering.database.windows.net,1433;Database=sqldb-4-data-engineering;User ID=real_mfalme;Password=YOUR_PASSWORD;Encrypt=True;Connection Timeout=30"
+        "connectionString": "Server=tcp:your-sql-server.database.windows.net,1433;Database=sqldb-4-data-engineering;User ID=your-sql-user;Password=YOUR_PASSWORD;Encrypt=True;Connection Timeout=30"
     }
 }
 EOF
@@ -556,7 +556,7 @@ az datafactory linked-service create \
    - **Name**: `AzureDataLake_LinkedService`
    - **Authentication method**: Account key
    - **Account selection method**: From Azure subscription
-   - **Storage account name**: `sa4dataengineering4rk`
+   - **Storage account name**: `yourstorageaccount`
    - Click "Test connection" to verify
    - Click "Create"
 
@@ -568,7 +568,7 @@ cat > /tmp/storage-linked-service.json << 'EOF'
 {
     "type": "AzureBlobFS",
     "typeProperties": {
-        "url": "https://sa4dataengineering4rk.dfs.core.windows.net",
+        "url": "https://yourstorageaccount.dfs.core.windows.net",
         "accountKey": {
             "type": "SecureString",
             "value": "YOUR_STORAGE_ACCOUNT_KEY"
@@ -987,7 +987,7 @@ This configuration should create a clean JSON file: `{"cdc_value": "2026-02-01T1
    - **URL**: Click **Add dynamic content** and enter:
 
 ```script
-@concat('https://', 'sa4dataengineering4rk', '.blob.core.windows.net/bronze/change_data_capture/change_data_capture.json')
+@concat('https://', 'yourstorageaccount', '.blob.core.windows.net/bronze/change_data_capture/change_data_capture.json')
 ```
 
 - **Method**: `PUT`
@@ -3217,9 +3217,9 @@ az resource list \
 
 | Name | Type |
 | ------ | ------ |
-| sa4dataengineering4rk | Storage Account |
+| yourstorageaccount | Storage Account |
 | adf-4-data-engineering-rk | Data Factory |
-| sql-server-4-data-engineering | SQL Server |
+| your-sql-server | SQL Server |
 | sqldb-4-data-engineering | SQL Database |
 
 ---
