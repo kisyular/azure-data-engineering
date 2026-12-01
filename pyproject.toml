@@ -1,7 +1,7 @@
 [project]
 name = "azure-data-engineering"
 version = "0.1.0"
-description = "Add your description here"
+description = "Azure Data Factory pipelines with incremental loading from Azure SQL to Data Lake"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []

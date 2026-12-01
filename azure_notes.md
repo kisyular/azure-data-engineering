@@ -189,7 +189,7 @@ This will output
 ```bash
 # Create Storage Account
 az storage account create \
-    --name "sa4dataengineering4rk" \
+    --name "yourstorageaccount" \
     --resource-group "azure-4-data-engineering-rg" \
     --location "eastus" \
     --sku "Standard_LRS" \
@@ -202,7 +202,7 @@ az storage account create \
 
 What does each input parameter mean?
 
-- `--name "sa4dataengineering4rk"` - Globally unique name (3-24 chars, lowercase, numbers only)
+- `--name "yourstorageaccount"` - Globally unique name (3-24 chars, lowercase, numbers only)
 - `--resource-group "azure-4-data-engineering-rg"` - Logical container for grouping resources
 - `--location "eastus"` - Physical Azure region (affects latency, compliance, pricing)
 - `--sku "Standard_LRS"` - Performance + Redundancy (Standard HDD, 3 copies in 1 datacenter)
@@ -386,21 +386,21 @@ Examples:
 
 #### Creating Containers via CLI
 
-we will use the storage account we created earlier called `sa4dataengineering4rk`
+we will use the storage account we created earlier called `yourstorageaccount`
 
 ```bash
 # Create containers for medallion architecture
-az storage container create --name "bronze" --account-name "sa4dataengineering4rk" --auth-mode login
-az storage container create --name "silver" --account-name "sa4dataengineering4rk" --auth-mode login
-az storage container create --name "gold" --account-name "sa4dataengineering4rk" --auth-mode login
-az storage container create --name "landing" --account-name "sa4dataengineering4rk" --auth-mode login
+az storage container create --name "bronze" --account-name "yourstorageaccount" --auth-mode login
+az storage container create --name "silver" --account-name "yourstorageaccount" --auth-mode login
+az storage container create --name "gold" --account-name "yourstorageaccount" --auth-mode login
+az storage container create --name "landing" --account-name "yourstorageaccount" --auth-mode login
 
 # List all containers
-az storage container list --account-name "sa4dataengineering4rk" --output table --auth-mode login
+az storage container list --account-name "yourstorageaccount" --output table --auth-mode login
 
 # Upload a file to container
 az storage blob upload \
-    --account-name "sa4dataengineering4rk" \
+    --account-name "yourstorageaccount" \
     --container-name "landing" \
     --name "data/customers.csv" \
     --file "data/customers.csv" \
@@ -415,26 +415,26 @@ az storage blob upload \
 │                    STORAGE ACCOUNT ENDPOINTS                                   │
 ├────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                │
-│  Storage Account: sa4dataengineering4rk                                        │
+│  Storage Account: yourstorageaccount                                        │
 │                                                                                │
 │  Blob Service (Containers):                                                    │
-│  └── https://sa4dataengineering4rk.blob.core.windows.net                       │
+│  └── https://yourstorageaccount.blob.core.windows.net                       │
 │                                                                                │
 │  Data Lake Storage Gen2 (ADLS):                                                │
-│  └── https://sa4dataengineering4rk.dfs.core.windows.net                        │
-│  └── abfss://container@sa4dataengineering4rk.dfs.core.windows.net/path         │
+│  └── https://yourstorageaccount.dfs.core.windows.net                        │
+│  └── abfss://container@yourstorageaccount.dfs.core.windows.net/path         │
 │                                                                                │
 │  File Service:                                                                 │
-│  └── https://sa4dataengineering4rk.file.core.windows.net                       │
+│  └── https://yourstorageaccount.file.core.windows.net                       │
 │                                                                                │
 │  Queue Service:                                                                │
-│  └── https://sa4dataengineering4rk.queue.core.windows.net                      │
+│  └── https://yourstorageaccount.queue.core.windows.net                      │
 │                                                                                │
 │  Table Service:                                                                │
-│  └── https://sa4dataengineering4rk.table.core.windows.net                      │
+│  └── https://yourstorageaccount.table.core.windows.net                      │
 │                                                                                │
 │  Static Website (if enabled):                                                  │
-│  └── https://sa4dataengineering4rk.z13.web.core.windows.net                    │
+│  └── https://yourstorageaccount.z13.web.core.windows.net                    │
 │                                                                                │
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -622,7 +622,7 @@ When you run the verification code `az datafactory show` it should output
     "name": "ls_adls_storage",
     "type": "AzureBlobFS",
     "typeProperties": {
-        "url": "https://sa4dataengineering4rk.dfs.core.windows.net/"
+        "url": "https://yourstorageaccount.dfs.core.windows.net/"
     }
 }
 ```
@@ -2068,7 +2068,7 @@ display(df)
 
 # Read Parquet files
 df_customers = spark.read.parquet(
-    "abfss://bronze@sa4dataengineering4rk.dfs.core.windows.net/customers/"
+    "abfss://bronze@yourstorageaccount.dfs.core.windows.net/customers/"
 )
 
 # Show schema
@@ -2145,7 +2145,7 @@ dbutils.fs.rm("/path/to/file", recurse=True)
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Configuration
-storage_account = "sa4dataengineering4rk"
+storage_account = "yourstorageaccount"
 container = "bronze"
 mount_point = "/mnt/bronze"
 
@@ -2629,7 +2629,7 @@ CREATE TABLE dev_catalog.bronze.ext_orders (
     total_amount DECIMAL(10,2)
 )
 USING DELTA
-LOCATION 'abfss://bronze@sa4dataengineering4rk.dfs.core.windows.net/orders';
+LOCATION 'abfss://bronze@yourstorageaccount.dfs.core.windows.net/orders';
 ```
 
 ### 10.5 Access Control with Unity Catalog
@@ -2695,7 +2695,7 @@ WITH (
 
 -- Create external location
 CREATE EXTERNAL LOCATION bronze_location
-URL 'abfss://bronze@sa4dataengineering4rk.dfs.core.windows.net/'
+URL 'abfss://bronze@yourstorageaccount.dfs.core.windows.net/'
 WITH (STORAGE CREDENTIAL azure_storage_cred)
 COMMENT 'Bronze layer storage location';
 
@@ -2779,8 +2779,8 @@ GRANT READ FILES, WRITE FILES ON EXTERNAL LOCATION bronze_location TO `data-engi
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Define the source and checkpoint paths
-source_path = "abfss://landing@sa4dataengineering4rk.dfs.core.windows.net/customers/"
-checkpoint_path = "abfss://checkpoints@sa4dataengineering4rk.dfs.core.windows.net/customers/"
+source_path = "abfss://landing@yourstorageaccount.dfs.core.windows.net/customers/"
+checkpoint_path = "abfss://checkpoints@yourstorageaccount.dfs.core.windows.net/customers/"
 
 # Read streaming data with Auto Loader
 df_stream = (
